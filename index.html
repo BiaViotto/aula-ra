@@ -1,39 +1,170 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aula de Realidade Aumentada</title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080b14">
+  <title>Cartão Profissional • Realidade Aumentada</title>
 
-    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-  </head>
-  <body>
-    <a-scene
-      mindar-image="imageTargetSrc: https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/examples/image-tracking/assets/targets.mind; autoStart: false;"
-      color-space="sRGB"
-      embedded
-      renderer="colorManagement: true, physicallyCorrectLights"
-      vr-mode-ui="enabled: false"
-      device-orientation-permission-ui="enabled: false"
-    >
-      <a-assets>
-        <img
-          id="card"
-          src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/examples/image-tracking/assets/card-example/card.png"
-        />
-      </a-assets>
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <!-- MindAR Image Tracking -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
-      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+  <link rel="stylesheet" href="css/style.css">
+</head>
 
-      <a-entity mindar-image-target="targetIndex: 0">
-        <a-box
-          position="0 0 0.25"
-          rotation="0 0 0"
-          material="src: #card;"
-          scale="0.5 0.5 0.5"
-        ></a-box>
+<body>
+  <div id="loading">
+    <div class="loader"></div>
+    <strong>Preparando a experiência de RA...</strong>
+    <span>Permita o acesso à câmera.</span>
+  </div>
+
+  <div id="instructions" class="top-message">
+    <span>📷</span>
+    <div>
+      <strong>Aponte a câmera para o cartão</strong>
+      <small>Procure uma superfície com boa iluminação e mantenha o cartão inteiro visível.</small>
+    </div>
+  </div>
+
+  <div id="tracking-status" class="status lost">
+    <span class="dot"></span>
+    <span id="status-text">Cartão não detectado</span>
+  </div>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./assets/targets/targets.mind; maxTrack: 1; filterMinCF: 0.0001; filterBeta: 0.001; warmupTolerance: 5; missTolerance: 5;"
+    color-space="sRGB"
+    renderer="colorManagement: true, physicallyCorrectLights"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: true"
+    embedded
+    loading-screen="enabled: false"
+  >
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <!-- Todo o conteúdo abaixo fica ancorado no target do cartão. -->
+    <a-entity mindar-image-target="targetIndex: 0" id="card-target">
+
+      <!-- Cabeçalho -->
+      <a-entity position="0 0.48 0.01">
+        <a-plane width="1.36" height="0.20" color="#101828" opacity="0.96" material="shader: flat"></a-plane>
+        <a-text
+          value="ANA SILVA"
+          align="center"
+          color="#ffffff"
+          width="1.15"
+          position="0 0.02 0.012"
+          font="https://cdn.aframe.io/fonts/Roboto-msdf.json"
+          animation="property: position; to: 0 0.04 0.012; dir: alternate; dur: 1800; loop: true; easing: easeInOutSine"
+        ></a-text>
+        <a-text
+          value="ANÁLISE E DESENVOLVIMENTO DE SISTEMAS"
+          align="center"
+          color="#7dd3fc"
+          width="1.20"
+          position="0 -0.055 0.012"
+        ></a-text>
       </a-entity>
-    </a-scene>
-  </body>
+
+      <!-- Sobre mim -->
+      <a-entity position="-0.47 0.13 0.01" class="info-card">
+        <a-plane width="0.82" height="0.47" color="#111827" opacity="0.96" material="shader: flat"></a-plane>
+        <a-text value="SOBRE MIM" align="center" color="#7dd3fc" width="0.65" position="0 0.15 0.015"></a-text>
+        <a-text
+          value="Estudante de ADS com foco em desenvolvimento de software, buscando transformar ideias em soluções digitais."
+          align="center"
+          color="#f8fafc"
+          width="0.68"
+          wrap-count="25"
+          line-height="55"
+          position="0 -0.015 0.015"
+        ></a-text>
+      </a-entity>
+
+      <!-- Habilidades -->
+      <a-entity position="0.47 0.13 0.01" class="info-card">
+        <a-plane width="0.82" height="0.47" color="#111827" opacity="0.96" material="shader: flat"></a-plane>
+        <a-text value="HABILIDADES" align="center" color="#7dd3fc" width="0.65" position="0 0.15 0.015"></a-text>
+        <a-text
+          value="Java • JavaScript • HTML • CSS&#10;React • MySQL • Git/GitHub&#10;Docker • Redes • Packet Tracer"
+          align="center"
+          color="#f8fafc"
+          width="0.70"
+          wrap-count="25"
+          line-height="58"
+          position="0 -0.015 0.015"
+        ></a-text>
+      </a-entity>
+
+      <!-- Projetos -->
+      <a-entity position="-0.47 -0.32 0.01" class="info-card">
+        <a-plane width="0.82" height="0.47" color="#111827" opacity="0.96" material="shader: flat"></a-plane>
+        <a-text value="PROJETOS" align="center" color="#7dd3fc" width="0.65" position="0 0.15 0.015"></a-text>
+        <a-text
+          value="Sustentabilidade 360°&#10;Controle de estoque&#10;E-commerce de pedidos&#10;Experiências WebAR"
+          align="center"
+          color="#f8fafc"
+          width="0.68"
+          wrap-count="25"
+          line-height="53"
+          position="0 -0.015 0.015"
+        ></a-text>
+      </a-entity>
+
+      <!-- Formação / contato -->
+      <a-entity position="0.47 -0.32 0.01" class="info-card">
+        <a-plane width="0.82" height="0.47" color="#111827" opacity="0.96" material="shader: flat"></a-plane>
+        <a-text value="FORMAÇÃO & CONTATO" align="center" color="#7dd3fc" width="0.65" position="0 0.15 0.015"></a-text>
+        <a-text
+          value="Análise e Desenvolvimento de Sistemas&#10;&#10;GitHub: BiaViotto&#10;LinkedIn: coloque seu link"
+          align="center"
+          color="#f8fafc"
+          width="0.66"
+          wrap-count="24"
+          line-height="52"
+          position="0 -0.015 0.015"
+        ></a-text>
+      </a-entity>
+
+      <!-- Rodapé -->
+      <a-entity position="0 -0.63 0.01">
+        <a-plane width="1.36" height="0.10" color="#0b1220" opacity="0.95" material="shader: flat"></a-plane>
+        <a-text
+          value="REALIDADE AUMENTADA • MINDAR + A-FRAME"
+          align="center"
+          color="#cbd5e1"
+          width="1.15"
+          position="0 0 0.012"
+        ></a-text>
+      </a-entity>
+
+      <!-- Elementos de profundidade/transformação -->
+      <a-ring
+        color="#7dd3fc"
+        radius-inner="0.025"
+        radius-outer="0.035"
+        position="-0.64 0.53 0.02"
+        rotation="0 0 0"
+        animation="property: rotation; to: 0 0 360; dur: 5000; loop: true; easing: linear"
+      ></a-ring>
+
+      <a-circle
+        color="#38bdf8"
+        radius="0.025"
+        position="0.64 -0.53 0.02"
+        animation="property: position; to: 0.64 -0.49 0.02; dir: alternate; dur: 1200; loop: true; easing: easeInOutSine"
+      ></a-circle>
+    </a-entity>
+  </a-scene>
+
+  <div id="error-message" class="error-message" hidden>
+    <strong>Não foi possível iniciar a câmera.</strong>
+    <span>Verifique a permissão da câmera e abra a aplicação por HTTPS (GitHub Pages).</span>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
 </html>
